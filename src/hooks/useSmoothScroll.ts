@@ -1,0 +1,83 @@
+import Lenis from 'lenis'
+import { useEffect, useMemo, useRef } from 'react'
+import { MORPH, sectionTop, type Progress } from '../morph/progress'
+
+const slowDown = (power: number) => (t: number) => 1 - Math.pow(1 - t, power)
+
+/** Lenis scrolling, plus "settling": if scrolling stops halfway through a morph, finish it. */
+export function useSmoothScroll(reduced: boolean) {
+  const lenis = useRef<Lenis | null>(null)
+  const rest = useRef({ y: -1, since: 0, direction: 1, touching: false })
+
+  useEffect(() => {
+    if (reduced) return
+    const instance = new Lenis({ lerp: 0.11 })
+    lenis.current = instance
+    return () => {
+      instance.destroy()
+      lenis.current = null
+    }
+  }, [reduced])
+
+  useEffect(() => {
+    const down = () => (rest.current.touching = true)
+    const up = () => {
+      rest.current.touching = false
+      rest.current.since = Infinity
+    }
+    window.addEventListener('touchstart', down, { passive: true })
+    window.addEventListener('touchend', up, { passive: true })
+    window.addEventListener('touchcancel', up, { passive: true })
+    return () => {
+      window.removeEventListener('touchstart', down)
+      window.removeEventListener('touchend', up)
+      window.removeEventListener('touchcancel', up)
+    }
+  }, [])
+
+  return useMemo(
+    () => ({
+      scrollTo(top: number, options: { instant?: boolean; duration?: number } = {}) {
+        const { instant = false, duration = 1.5 } = options
+        if (!lenis.current) window.scrollTo({ top, behavior: 'instant' })
+        else if (instant) lenis.current.scrollTo(top, { immediate: true, force: true })
+        else lenis.current.scrollTo(top, { duration, easing: slowDown(3.2) })
+      },
+
+      /** Stop and start the page's own scrolling, for when a project page is on top. */
+      lock(locked: boolean) {
+        document.documentElement.style.overflow = locked ? 'hidden' : ''
+        if (locked) lenis.current?.stop()
+        else lenis.current?.start()
+      },
+
+      frame(now: number) {
+        lenis.current?.raf(now)
+      },
+
+      settle(now: number, { section, morph }: Progress, height: number) {
+        const r = rest.current
+        const y = window.scrollY
+        if (r.since === Infinity) r.since = now
+        if (Math.abs(y - r.y) > 0.6) {
+          if (r.y >= 0) r.direction = y > r.y ? 1 : -1
+          r.y = y
+          r.since = now
+          return
+        }
+        if (r.touching || now - r.since < 150 || morph <= 0 || morph >= 1) return
+        const forward = r.direction > 0 ? morph > 0.12 : morph > 0.88
+        const end = sectionTop(section + 1, height)
+        const target = forward ? end : end - MORPH * height
+        r.since = now + 400
+        lenis.current?.scrollTo(target, {
+          duration: 0.35 + (0.75 * Math.abs(target - y)) / (MORPH * height),
+          easing: slowDown(3),
+        })
+      },
+    }),
+    [],
+  )
+}
+
+export type SmoothScroll = ReturnType<typeof useSmoothScroll>

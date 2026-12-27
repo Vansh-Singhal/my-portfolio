@@ -1,0 +1,470 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/standard.css';
+
+/* Text above the drawing instead of beside it. Keep in step with STACKED in MorphProvider.tsx. */
+@custom-variant stack {
+  @media (max-aspect-ratio: 21/20), (max-width: 899px) and (max-aspect-ratio: 3/2) {
+    @slot;
+  }
+}
+/* Side by side but with little height, such as a phone held sideways. Keep in step with SHORT in scene.ts. */
+@custom-variant short {
+  @media (max-height: 560px) and (min-aspect-ratio: 1501/1000) {
+    @slot;
+  }
+}
+/* Either of the two. */
+@custom-variant compact {
+  @media (max-aspect-ratio: 21/20), (max-width: 899px) and (max-aspect-ratio: 3/2), (max-height: 560px) {
+    @slot;
+  }
+}
+
+@theme {
+  --font-sans: 'Archivo Variable', 'Segoe UI', system-ui, sans-serif;
+  --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --ease-glide: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Set by the theme, and again by each section for its own ground. */
+@theme inline {
+  --color-page: var(--page);
+  --color-ink: var(--ink);
+  --color-nav: var(--nav);
+  --color-on-nav: var(--on-nav);
+  --color-ground: var(--ground);
+  --color-on-ground: var(--on-ground);
+  --color-fill: var(--fill);
+  --color-on-fill: var(--on-fill);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: #17191c;
+    scrollbar-color: color-mix(in srgb, var(--on-nav) 45%, var(--page)) var(--page);
+  }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.5;
+    overflow-x: clip;
+    /* the page keeps its own place when section heights change */
+    overflow-anchor: none;
+  }
+  h1,
+  h2 {
+    font-weight: 850;
+    font-stretch: 122%;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  @media (max-width: 560px) {
+    body {
+      font-size: 16px;
+      line-height: 1.42;
+    }
+  }
+}
+
+@layer components {
+  /* ---------- section text ---------- */
+
+  /* --enter and --leave run from 0 to 1 with the scroll; see SectionFrame */
+  .section-text {
+    transform: translateY(calc(var(--leave, 0) * -90px));
+  }
+  .section-text > :not(h1, h2) {
+    opacity: clamp(0, calc(var(--enter, 1) * 2.4 - 1.4), 1);
+  }
+  .word {
+    --shown: clamp(0, calc(var(--enter, 0) * 1.7 - var(--index) * 0.09), 1);
+    display: inline-block;
+    transform-origin: 0 100%;
+    transform: translateY(calc((1 - var(--shown)) * 0.9em)) rotate(calc((1 - var(--shown)) * 7deg));
+    opacity: var(--shown);
+  }
+
+  /* ---------- buttons fill from the bottom like a glass, links from their underline ---------- */
+
+  .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: start;
+    gap: 9px;
+    min-height: 50px;
+    padding: 0 24px;
+    border-radius: 25px;
+    background: var(--on-ground);
+    color: var(--ground);
+    font-weight: 650;
+    transition:
+      color 0.3s 0.08s,
+      scale 0.4s var(--ease-spring);
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 104% -12% auto;
+    height: 180%;
+    border-radius: 50% 50% 0 0 / 34% 34% 0 0;
+    background: var(--fill);
+    transition: transform 0.6s var(--ease-glide);
+  }
+  .btn:active {
+    scale: 0.95;
+  }
+  .btn svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.45s var(--ease-spring);
+  }
+  .btn-small {
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 15px;
+  }
+  .fill-link {
+    justify-self: start;
+    margin-left: -8px;
+    padding: 9px 8px;
+    font-weight: 650;
+    background: linear-gradient(var(--on-ground), var(--on-ground)) 0 100% / 100% 2px no-repeat;
+    transition:
+      background-size 0.4s var(--ease-glide),
+      color 0.25s;
+  }
+  .chip {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 22px;
+    font-size: 15px;
+    font-weight: 650;
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--on-ground) 55%, transparent);
+    background: linear-gradient(var(--fill), var(--fill)) 0 100% / 100% 0 no-repeat;
+    transition:
+      background-size 0.4s var(--ease-glide),
+      color 0.25s,
+      scale 0.4s var(--ease-spring);
+  }
+  .chip:active {
+    scale: 0.95;
+  }
+  .chip[aria-pressed='true'],
+  .chip:focus-visible {
+    background-size: 100% 100%;
+    color: var(--on-fill);
+  }
+  .btn:focus-visible {
+    color: var(--on-fill);
+  }
+  .btn:focus-visible::before {
+    transform: translateY(-92%);
+  }
+  @media (hover: hover) {
+    .btn:hover {
+      color: var(--on-fill);
+    }
+    .btn:hover::before {
+      transform: translateY(-92%);
+    }
+    .btn:hover .arrow {
+      transform: translateX(5px);
+    }
+    .btn:hover .arrow-back {
+      transform: translateX(-5px);
+    }
+    .fill-link:hover {
+      background-size: 100% 100%;
+      color: var(--ground);
+    }
+    .chip:hover {
+      background-size: 100% 100%;
+      color: var(--on-fill);
+    }
+  }
+  @media (max-width: 560px) {
+    .btn {
+      min-height: 46px;
+    }
+  }
+
+  /* ---------- video frames ---------- */
+
+  .frame {
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow:
+      0 14px 34px -8px #0008,
+      0 0 0 1px #0003;
+  }
+  .frame::before {
+    content: '';
+    display: block;
+    height: 20px;
+    background:
+      radial-gradient(circle 3.5px at 14px 50%, #ff4832 97%, transparent),
+      radial-gradient(circle 3.5px at 27px 50%, #929da7 97%, transparent),
+      radial-gradient(circle 3.5px at 40px 50%, #5b636b 97%, transparent), #e9ecee;
+  }
+  .frame-phone {
+    padding: 7px;
+    border-radius: 30px;
+    background: #17191c;
+  }
+  .frame-phone::before {
+    display: none;
+  }
+  .frame-phone video {
+    border-radius: 24px;
+  }
+
+  /* ---------- project tiles ---------- */
+
+  .face {
+    color: var(--on-face);
+    background: linear-gradient(150deg, var(--face-from), var(--face-to));
+  }
+  .tile {
+    position: absolute;
+    overflow: hidden;
+    border-radius: 22px;
+    container-type: size;
+    box-shadow:
+      inset 0 0 0 1px #ffffff24,
+      0 18px 44px -18px #0009;
+    --pad: max(5cqw, 14px);
+    --room: calc(100cqw - 2 * var(--pad));
+    --width: min(var(--room), (100cqh - 66px) * 1.62);
+  }
+  .tile::before {
+    content: '';
+    position: absolute;
+    /* much larger than the tile, so its edges stay out of sight when it moves */
+    inset: -60%;
+    background: radial-gradient(32% 41% at 72.7% 27.3%, #fff5, transparent 70%);
+    transition: transform 0.8s var(--ease-glide);
+  }
+  .tile .frame {
+    position: absolute;
+    top: 74px;
+    left: calc(var(--pad) + (var(--room) - var(--width)) / 2);
+    width: var(--width);
+    transition: transform 0.6s var(--ease-glide);
+  }
+  .tile .frame-phone {
+    left: 50%;
+    width: min(84cqw, (100cqh - 70px) * 0.47);
+    translate: -50% 0;
+  }
+  .tile .btn {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.25s,
+      transform 0.45s var(--ease-spring),
+      color 0.3s 0.08s;
+  }
+  .tile:is(:hover, :focus-visible) .btn {
+    opacity: 1;
+    transform: none;
+    color: var(--on-fill);
+  }
+  .tile:is(:hover, :focus-visible) .btn::before {
+    transform: translateY(-92%);
+  }
+  .tile:focus-visible {
+    outline-offset: -6px;
+  }
+  @media (hover: hover) {
+    .tile:hover .frame {
+      transform: translateY(-7px) scale(1.025);
+    }
+    .tile:hover::before {
+      transform: translate(-10%, 5%) scale(1.3);
+    }
+  }
+  .tile {
+    @variant compact {
+      border-radius: 16px;
+
+      .btn {
+        display: none;
+      }
+      .frame {
+        top: 36px;
+        left: 50%;
+        width: min(100cqw - 20px, (100cqh - 36px) * 2.4);
+        border-radius: 8px;
+        translate: -50% 0;
+      }
+      .frame::before {
+        height: 12px;
+      }
+      .frame-phone {
+        width: min(80cqw, (100cqh - 24px) * 0.47);
+        padding: 4px;
+        border-radius: 18px;
+      }
+      .frame-phone video {
+        border-radius: 14px;
+      }
+    }
+  }
+
+  /* ---------- skill cards ---------- */
+
+  .card-face {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    text-align: left;
+    box-shadow:
+      inset 0 0 0 1px #ffffff2e,
+      0 14px 34px -14px #000a;
+  }
+  /* foil that follows the pointer */
+  .card-face::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: var(--foil, 0);
+    transition: opacity 0.35s;
+    pointer-events: none;
+    mix-blend-mode: hard-light;
+    background:
+      radial-gradient(circle at var(--light-x, 50%) var(--light-y, 30%), #ffffffb0, transparent 42%),
+      repeating-linear-gradient(
+        115deg,
+        #ff483266 0 7%,
+        #ffd0a066 12%,
+        #cfe3f066 19%,
+        #929da766 26%,
+        #ff483266 33%
+      );
+    background-size:
+      auto,
+      220% 220%;
+    background-position:
+      0 0,
+      var(--light-x, 50%) var(--light-y, 50%);
+  }
+  .card-art {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .card-art .solid {
+    fill: currentColor;
+    stroke: none;
+  }
+  .card-art .moves {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    transition: transform 0.9s var(--ease-spring);
+  }
+  [data-picked='true'] .card-art .moves {
+    transform: var(--move);
+  }
+
+  /* ---------- project pages ---------- */
+
+  .project-page {
+    background:
+      radial-gradient(80vw 75vh at 100% 0, color-mix(in srgb, var(--glow) 62%, transparent), transparent 72%),
+      radial-gradient(60vw 60vh at 0 100%, color-mix(in srgb, var(--second-glow) 30%, transparent), transparent 70%),
+      var(--ground);
+  }
+  .chapter {
+    position: relative;
+    flex: var(--length) 1 0;
+    min-width: 0;
+    min-height: 50px;
+    padding: 14px 4px 0;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.2;
+  }
+  .chapter::before,
+  .chapter::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 100%;
+    height: 5px;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--on-ground) 28%, transparent);
+  }
+  .chapter::after {
+    background: var(--fill);
+    transform-origin: 0 0;
+    transform: scaleX(var(--played, 0));
+  }
+  @media (max-width: 560px) {
+    .chapter {
+      flex: 1 1 44%;
+    }
+  }
+
+  .wipe i {
+    flex: 1;
+    margin-right: -1px;
+    background: currentColor;
+    transform: scaleY(0);
+    transform-origin: 50% var(--origin, 100%) !important;
+  }
+}
+
+/* ---------- transitions between themes and project pages ---------- */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-group(project) {
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.3, 0.8, 0.2, 1);
+}
+::view-transition-old(project),
+::view-transition-new(project) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01s !important;
+  }
+  .word,
+  .section-text {
+    transform: none !important;
+  }
+}
