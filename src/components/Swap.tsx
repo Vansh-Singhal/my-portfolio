@@ -26,8 +26,8 @@ export function Swap({ items, active }: Props) {
             }
             // the old words are nearly gone before the new ones show
             transition={{
-              y: { duration: 0.6, ease: [0.2, 0.8, 0.2, 1] },
-              opacity: shown ? { duration: 0.35, delay: 0.08 } : { duration: 0.16 },
+              y: { duration: 0.4, ease: [0.2, 0.8, 0.2, 1] },
+              opacity: shown ? { duration: 0.22, delay: 0.04 } : { duration: 0.12 },
             }}
           >
             <h3 className="text-[clamp(22px,2vw,30px)] leading-[1.1] font-extrabold [font-stretch:112%] short:text-lg">

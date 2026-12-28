@@ -10,7 +10,7 @@ import { sectionTop, type Progress } from './progress'
 import { PIECES, SECTIONS, type Ball, type Scene } from './scene'
 
 /** How eagerly the small ball follows the step being read. Higher is quicker. */
-const CLIMB = 9
+const CLIMB = 14
 
 /** How glossy the pieces are at rest in each section. The balls have their own shading. */
 const GLOSS = [0, 1, 0, 1, 0.8, 0]
