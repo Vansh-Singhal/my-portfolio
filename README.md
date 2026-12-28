@@ -22,7 +22,7 @@ Everything you read on the page is in `src/content/`:
 | File | What is in it |
 | --- | --- |
 | `profile.ts` | Name, introduction, email, links, internships and degree |
-| `repos.ts` | The eight steps of the staircase and what each taught you, and the contribution count |
+| `repos.ts` | The eight steps of the staircase and what each taught you, and the line above them |
 | `projects.ts` | The six projects, and the steps of each video |
 | `skills.tsx` | The eight cards, their drawings, and the groups the buttons play |
 

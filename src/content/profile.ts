@@ -1,7 +1,8 @@
 export const profile = {
   name: 'Vansh Singhal',
+  // pull requests checked on GitHub on 28 December 2026
   intro:
-    'Full stack developer in New Delhi, building web apps and tools for AI agents. Graduating in May 2027 and looking for a full-time role.',
+    'I’m a full stack developer who sees things through, from the first commit to launch. So far that’s meant building ERP-scale apps on my own and landing 50+ pull requests as part of a much larger team.',
   email: 'vansh.singhal@hotmail.com',
   links: [
     { label: 'LinkedIn', href: 'https://linkedin.com/in/vansh-singhal-182939289/' },

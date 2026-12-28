@@ -1,5 +1,5 @@
 export interface Repo {
-  /** One or two words, written on the step. */
+  /** One or two words, written on the step. The first steps are short, so keep those under 13 letters or so. */
   label: string
   /** Shown under the first step of each year. */
   year?: string
@@ -10,68 +10,68 @@ export interface Repo {
 
 export const githubProfile = 'https://github.com/Vansh-Singhal'
 
-// Counted on GitHub on 27 December 2026. Update these by hand.
-export const contributions = '308 public contributions on GitHub since 2024, plus private work on Bitbucket.'
+/** The line under the heading. */
+export const approach = 'I’d rather build one thing properly than ten things halfway.'
 
 /** Oldest first. The page draws one step for each, and needs exactly eight. */
 export const repos: Repo[] = [
   {
-    label: 'MVC + OOP',
+    label: 'Foundations',
     year: '2024',
     name: 'Blackjack',
     activity: 'MVC in 4 projects since November 2024',
     lesson:
-      'Object-oriented code in an MVC structure: the rules, the display and the input each live on their own.',
+      'Engineered a complete card game in plain JavaScript with OOP and MVC, and no framework to lean on.',
   },
   {
-    label: 'Payments',
+    label: 'Transactions',
     name: 'SitCoin',
-    activity: 'February 2025, MERN stack',
+    activity: 'Live, tested with 100+ simulated transactions',
     lesson:
-      'How a payment gateway works: QR transfers, balance checks, and reversals with an approval step.',
+      'Built a UPI-style payments app with QR transfers, JWT security and an approval flow for reversing money.',
   },
   {
-    label: 'Auth',
+    label: 'Access control',
     year: '2025',
     name: 'HireBus',
-    activity: 'Auth in 5 projects since February 2025',
+    activity: 'Live, tested with 50+ job posts and 30+ users',
     lesson:
-      'Login, roles and speed: JWT sessions, separate access for candidates and recruiters, and saved state so pages open fast.',
+      'Launched a hiring platform with JWT sign-in, role-based access and a full recruiter dashboard.',
   },
   {
-    label: '3D motion',
+    label: 'Immersive UI',
     name: 'Portfolio',
-    activity: 'April 2025, Next.js',
+    activity: 'April 2025, built with Next.js',
     lesson:
-      '3D scenes with Three.js and page animation with Motion: what should move, and what should stay still.',
+      'Brought a website to life with a 3D Earth in Three.js and animation in every section.',
   },
   {
-    label: 'WebRTC',
+    label: 'Live video',
     name: 'AI-CallMate',
-    activity: 'May 2025, Next.js',
+    activity: 'May 2025, Next.js and TypeScript',
     lesson:
-      'Live video over WebRTC with LiveKit: joining rooms, chatting, and keeping everyone in sync.',
+      'Built live video rooms over WebRTC with LiveKit, with chat and AI replies through OpenAI.',
   },
   {
-    label: 'Services',
+    label: 'Distributed systems',
     name: 'MunchMap',
-    activity: '4 services and a gateway since September 2025',
+    activity: '4 services and a gateway, each in Docker',
     lesson:
-      'Splitting one backend into services behind a GraphQL gateway, with RabbitMQ passing order events between them.',
+      'Architected a food-ordering backend as independent services behind a GraphQL gateway, linked by RabbitMQ events.',
   },
   {
-    label: 'ERP',
+    label: 'Sole developer',
     year: '2026',
     name: 'Credesoft',
-    activity: 'Since November 2025, private work on Bitbucket',
+    activity: 'Since November 2025, private on Bitbucket',
     lesson:
-      'ERP-sized apps as the only developer: a warehouse system and a SaaS platform, from the database to deployment.',
+      'Delivered ERP-sized apps as the only developer: a warehouse system and a SaaS platform with speech-to-text.',
   },
   {
-    label: 'Agentic',
+    label: 'Agentic AI',
     name: 'Agent Orchestrator',
-    activity: 'September to December 2026, 49 merged pull requests',
+    activity: '50+ merged pull requests in 4 months',
     lesson:
-      'Agentic coding on a 16k-star codebase: directing coding agents, then reviewing and shipping their work.',
+      'Shipped side chats, find in chat and comments on files to an AI agent platform with 16k stars.',
   },
 ]

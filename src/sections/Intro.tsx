@@ -14,7 +14,7 @@ export function Intro() {
       >
         {profile.name}
       </SplitHeading>
-      <p className="max-w-[min(23em,38vw)] text-xl leading-normal stack:max-w-[23em] stack:text-lg stack:leading-[1.42] short:text-base">
+      <p className="max-w-[min(23em,38vw)] text-xl leading-normal stack:max-w-[23em] stack:text-lg stack:leading-[1.42] short:max-w-[42vw] short:text-[clamp(14px,4vh,16px)] short:leading-snug">
         {profile.intro}
       </p>
       <button type="button" className="btn" onClick={() => scrollToSection(SECTION.projects)}>

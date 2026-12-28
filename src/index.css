@@ -14,6 +14,13 @@
   }
 }
 /* Either of the two. */
+/* a phone with little height left once the browser has taken its share */
+@custom-variant tiny {
+  @media (max-width: 480px) and (max-height: 740px) {
+    @slot;
+  }
+}
+
 @custom-variant compact {
   @media (max-aspect-ratio: 21/20), (max-width: 899px) and (max-aspect-ratio: 3/2), (max-height: 560px) {
     @slot;
