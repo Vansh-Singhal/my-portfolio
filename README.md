@@ -22,13 +22,13 @@ Everything you read on the page is in `src/content/`:
 | File | What is in it |
 | --- | --- |
 | `profile.ts` | Name, introduction, email, links, internships and degree |
-| `repos.ts` | The eight steps of the staircase, and the contribution count |
+| `repos.ts` | The eight steps of the staircase and what each taught you, and the contribution count |
 | `projects.ts` | The six projects, and the steps of each video |
-| `skills.tsx` | The eight cards, their drawings, and the hands to play |
+| `skills.tsx` | The eight cards, their drawings, and the groups the buttons play |
 
 Colours are in `src/theme/themes.ts`.
 
-The layout has room for exactly eight repos, six projects and eight skills. Replace one rather than adding a ninth.
+The layout has room for exactly eight projects on the staircase, six on the grid and eight skills. Replace one rather than adding a ninth.
 
 ### Project videos
 

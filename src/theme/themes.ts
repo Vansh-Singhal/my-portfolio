@@ -6,6 +6,8 @@ interface Swatch {
   color: string
   /** Readable text on this colour. */
   text: string
+  /** What buttons fill up with, when small text needs a deeper shade. */
+  fill?: string
   /** The gradient used when this colour covers a card or a tile. */
   from: string
   to: string
@@ -56,7 +58,7 @@ const ember: Theme = {
     base: { color: '#17191c', text: '#f5f6f7', from: '#4a525b', to: '#1f2226' },
     paper: { color: '#17191c', text: '#f5f6f7', from: '#4a525b', to: '#1f2226' },
     soft: { color: '#929da7', text: '#17191c', from: '#c0c9d0', to: '#7f8b96' },
-    accent: { color: '#ff4832', text: '#17191c', from: '#ff7a66', to: '#f43d27' },
+    accent: { color: '#ff4832', text: '#ffffff', fill: '#d93420', from: '#f04a35', to: '#cf2d19' },
   },
   ink: '#17191c',
   neck: 'soft',

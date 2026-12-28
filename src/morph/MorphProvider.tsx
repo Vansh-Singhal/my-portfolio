@@ -6,6 +6,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { useMediaQuery, useReducedMotion } from '../hooks/useMediaQuery'
 import { useSmoothScroll } from '../hooks/useSmoothScroll'
 import { useTheme } from '../theme/ThemeContext'
+import { TOUCH } from './device'
 import { MorphContext } from './MorphContext'
 import { readProgress, repoTop, sectionTop } from './progress'
 import { grainImage, MorphRenderer } from './renderer'
@@ -17,6 +18,9 @@ const STACKED = '(max-aspect-ratio: 21/20), (max-width: 899px) and (max-aspect-r
 
 /** On phones the address bar comes and goes. That is not worth a new layout. */
 const ADDRESS_BAR = 120
+
+/** With nothing to show but the drifting light, a phone draws this often, in ms. Saves its battery too. */
+const IDLE_FRAME = 50
 
 const windowSize = () => ({ width: document.documentElement.clientWidth, height: window.innerHeight })
 
@@ -40,6 +44,7 @@ export function MorphProvider({ children }: { children: ReactNode }) {
   const texts = useRef<(HTMLElement | null)[]>([])
   const held = useRef(false)
   const now = useRef(0)
+  const drawnAt = useRef(0)
   const lastScroll = useRef({ y: 0, height: measured.height })
 
   const scene = useMemo(() => buildScene({ ...measured, stacked }, theme), [measured, stacked, theme])
@@ -101,14 +106,18 @@ export function MorphProvider({ children }: { children: ReactNode }) {
   useEffect(() => warmUp(firstLook.current.scene, firstLook.current.theme), [])
 
   useEffect(() => {
-    if (grain.current) grain.current.style.backgroundImage = grainImage()
+    // one more see-through layer over the whole screen is too much to ask of a phone
+    if (grain.current && !TOUCH) grain.current.style.backgroundImage = grainImage()
   }, [])
 
   useAnimationFrame((time) => {
     now.current = time
     if (held.current) return
     scroll.frame(time)
-    const progress = draw()
+    const idle = TOUCH && window.scrollY === lastScroll.current.y && !renderer.current?.busy
+    const skip = idle && time - drawnAt.current < IDLE_FRAME
+    if (!skip) drawnAt.current = time
+    const progress = skip ? readProgress(window.scrollY, height, reduced) : draw()
     if (!reduced) scroll.settle(time, progress, height)
   })
 

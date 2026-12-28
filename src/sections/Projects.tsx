@@ -4,6 +4,7 @@ import { SectionFrame } from '../components/SectionFrame'
 import { SplitHeading } from '../components/SplitHeading'
 import { SECTION } from '../content/profile'
 import { mediaFor, projects, type Project } from '../content/projects'
+import { TOUCH } from '../morph/device'
 import { useMorph } from '../morph/MorphContext'
 import { landedOpacity } from '../morph/progress'
 import type { Box } from '../morph/scene'
@@ -16,7 +17,9 @@ interface Props {
   onPause: (paused: boolean) => void
 }
 
-const isNear = (position: number) => position > SECTION.projects - 0.3 && position < SECTION.projects + 0.4
+/** Six videos and a morph at once is a lot for a phone, so there they wait for the tiles to land. */
+const isNear = (position: number) =>
+  position > SECTION.projects - (TOUCH ? 0.05 : 0.3) && position < SECTION.projects + (TOUCH ? 0.05 : 0.4)
 
 export function Projects({ covered, paused, onPause }: Props) {
   const { scene, position, reduced } = useMorph()

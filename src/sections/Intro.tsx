@@ -17,7 +17,7 @@ export function Intro() {
       <p className="max-w-[min(23em,38vw)] text-xl leading-normal stack:max-w-[23em] stack:text-lg stack:leading-[1.42] short:text-base">
         {profile.intro}
       </p>
-      <button type="button" className="btn" onClick={() => scrollToSection(SECTION.github)}>
+      <button type="button" className="btn" onClick={() => scrollToSection(SECTION.projects)}>
         See what I’ve built <ArrowRight />
       </button>
     </SectionFrame>

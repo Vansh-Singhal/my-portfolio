@@ -13,11 +13,19 @@ import { faceStyle, useTheme } from '../theme/ThemeContext'
 
 const NONE = -1
 
-const descriptions = [...skills, ...hands].map((item, i) => ({
-  key: `${i}-${item.name}`,
-  title: item.name,
-  body: <p>{item.detail}</p>,
-}))
+const descriptions = [
+  ...skills.map((skill) => ({
+    key: skill.label,
+    title: skill.name,
+    body: (
+      <>
+        <p>{skill.detail}</p>
+        {skill.usedIn && <p className="text-[15px]">{skill.usedIn}</p>}
+      </>
+    ),
+  })),
+  ...hands.map((hand) => ({ key: hand.button, title: hand.name, body: <p>{hand.detail}</p> })),
+]
 
 export function Skills() {
   const { scene, position } = useMorph()
@@ -63,12 +71,12 @@ export function Skills() {
     >
       <SplitHeading className={HEADING}>My hand of skills</SplitHeading>
       <Swap items={descriptions} active={played === NONE ? picked : skills.length + played} />
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Play a hand">
+      <div className="flex max-w-[440px] flex-wrap gap-2 compact:max-w-none max-[420px]:grid max-[420px]:grid-cols-2 max-[420px]:[&>:last-child]:col-span-2" role="group" aria-label="Play a hand">
         {hands.map((hand, i) => (
           <button
             key={hand.button}
             type="button"
-            className="chip compact:px-3 compact:text-sm"
+            className="chip compact:px-3 compact:text-sm short:px-2! short:text-[13px]!"
             aria-pressed={played === i}
             onClick={() => setPlayed(played === i ? NONE : i)}
           >

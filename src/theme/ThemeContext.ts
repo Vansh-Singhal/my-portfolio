@@ -21,7 +21,7 @@ export const groundStyle = (theme: Theme, ground: Tone, fill: Tone) =>
   ({
     '--ground': theme.swatches[ground].color,
     '--on-ground': theme.swatches[ground].text,
-    '--fill': theme.swatches[fill].color,
+    '--fill': theme.swatches[fill].fill ?? theme.swatches[fill].color,
     '--on-fill': theme.swatches[fill].text,
   }) as CSSProperties
 

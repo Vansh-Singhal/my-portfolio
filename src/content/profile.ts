@@ -11,7 +11,7 @@ export const profile = {
   about:
     'I care how an app feels as much as how it’s built. Away from the keyboard it’s guitar, basketball and games.',
   timeline: [
-    { what: 'Intern, OrchestratorInc', detail: 'Agent Orchestrator' },
+    { what: 'Intern,', link: { label: 'Orchestrator.inc', href: 'https://orchestrator.inc' }, detail: 'From Sep 2026' },
     { what: 'Full-stack intern, Credesoft', detail: 'From Nov 2025' },
     { what: 'B.Tech, Bennett University', detail: '2023 to 2027' },
   ],

@@ -147,6 +147,11 @@
       background-size 0.4s var(--ease-glide),
       color 0.25s;
   }
+  .arrow-out {
+    width: 0.8em;
+    height: 0.8em;
+    transition: transform 0.45s var(--ease-spring);
+  }
   .chip {
     min-height: 44px;
     padding: 0 16px;
@@ -190,6 +195,9 @@
     .fill-link:hover {
       background-size: 100% 100%;
       color: var(--ground);
+    }
+    .fill-link:hover .arrow-out {
+      transform: translate(2px, -2px);
     }
     .chip:hover {
       background-size: 100% 100%;

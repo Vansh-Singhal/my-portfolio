@@ -1,6 +1,10 @@
 import Lenis from 'lenis'
 import { useEffect, useMemo, useRef } from 'react'
+import { TOUCH } from '../morph/device'
 import { MORPH, sectionTop, type Progress } from '../morph/progress'
+
+/** When a stop counts as a stop, and how long finishing a morph takes. A finger expects a quicker answer. */
+const SETTLE = TOUCH ? { still: 1.5, wait: 70, least: 0.25, most: 0.4 } : { still: 0.6, wait: 150, least: 0.35, most: 0.75 }
 
 const slowDown = (power: number) => (t: number) => 1 - Math.pow(1 - t, power)
 
@@ -59,19 +63,26 @@ export function useSmoothScroll(reduced: boolean) {
         const r = rest.current
         const y = window.scrollY
         if (r.since === Infinity) r.since = now
-        if (Math.abs(y - r.y) > 0.6) {
+        // on a touch screen only our own scrolling is smooth, so let it finish
+        if (TOUCH && lenis.current?.isScrolling === 'smooth') {
+          Object.assign(r, { y, since: now })
+          return
+        }
+        if (Math.abs(y - r.y) > SETTLE.still) {
           if (r.y >= 0) r.direction = y > r.y ? 1 : -1
           r.y = y
           r.since = now
           return
         }
-        if (r.touching || now - r.since < 150 || morph <= 0 || morph >= 1) return
+        if (r.touching || now - r.since < SETTLE.wait || morph <= 0 || morph >= 1) return
         const forward = r.direction > 0 ? morph > 0.12 : morph > 0.88
         const end = sectionTop(section + 1, height)
         const target = forward ? end : end - MORPH * height
+        // browsers round scroll positions, so this close is there
+        if (Math.abs(target - y) < 1.5) return
         r.since = now + 400
         lenis.current?.scrollTo(target, {
-          duration: 0.35 + (0.75 * Math.abs(target - y)) / (MORPH * height),
+          duration: SETTLE.least + (SETTLE.most * Math.abs(target - y)) / (MORPH * height),
           easing: slowDown(3),
         })
       },

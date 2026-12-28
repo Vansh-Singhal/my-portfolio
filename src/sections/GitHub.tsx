@@ -28,7 +28,7 @@ export function GitHub() {
       textClass={`${BESIDE} w-[36vw] short:w-[39vw]`}
       drawing={<Staircase />}
     >
-      <SplitHeading className={HEADING}>What each repo taught me</SplitHeading>
+      <SplitHeading className={HEADING}>What each project taught me</SplitHeading>
       <p>{contributions}</p>
       <Swap items={lessons} active={repo} />
       <a className="fill-link" href={githubProfile}>

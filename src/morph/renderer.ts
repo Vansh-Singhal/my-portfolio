@@ -4,6 +4,7 @@ import { SECTION } from '../content/profile'
 import { css, mix, type RGB } from '../theme/color'
 import type { Theme } from '../theme/themes'
 import { Background } from './background'
+import { TOUCH } from './device'
 import { centreOf, clamp, ease, lerp, rect, type Point, type Shape } from './geometry'
 import { sectionTop, type Progress } from './progress'
 import { PIECES, SECTIONS, type Ball, type Scene } from './scene'
@@ -42,7 +43,7 @@ export class MorphRenderer {
   setScene(scene: Scene, theme: Theme) {
     const { canvas } = this.ctx
     const { width, height } = scene.viewport
-    const density = Math.min(2, window.devicePixelRatio || 1)
+    const density = Math.min(TOUCH ? 1.5 : 2, window.devicePixelRatio || 1)
     const w = Math.round(width * density)
     const h = Math.round(height * density)
     if (canvas.width !== w || canvas.height !== h) {
@@ -97,6 +98,16 @@ export class MorphRenderer {
 
   private strum() {
     this.strings.forEach((_, i) => setTimeout(() => (this.strings[i] = 9), i * 70))
+  }
+
+  /** Something moves by itself: the small ball is hopping, a string rings or a ball panel springs back. */
+  get busy() {
+    return (
+      this.hop.t < 1 ||
+      this.hop.to !== this.last?.repo ||
+      this.strings.some((v) => Math.abs(v) > 0.2) ||
+      this.springs.some((s) => Math.abs(s.x) + Math.abs(s.y) > 0.1)
+    )
   }
 
   /* ---------- one frame ---------- */

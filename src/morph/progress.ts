@@ -1,13 +1,14 @@
 // Turns the scroll position into "which section, and how far into the morph to the next one".
 
 import { SECTION } from '../content/profile'
+import { TOUCH } from './device'
 import { clamp } from './geometry'
 import { PIECES, SECTIONS } from './scene'
 
 /** Length of each section in screens. The last part of each is its morph into the next. */
-export const LENGTHS = [1.05, 3.5, 1.35, 1.5, 1.3, 1]
+export const LENGTHS = TOUCH ? [0.8, 2.55, 1.05, 1.15, 1, 1] : [1.05, 3.5, 1.35, 1.5, 1.3, 1]
 /** How much scrolling one morph takes, in screens. */
-export const MORPH = 0.8
+export const MORPH = TOUCH ? 0.55 : 0.8
 
 export const sectionTop = (section: number, height: number) =>
   LENGTHS.slice(0, section).reduce((sum, length) => sum + length, 0) * height

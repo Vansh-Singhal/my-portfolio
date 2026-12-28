@@ -18,6 +18,7 @@ const Arrow = ({ className, d }: { className: string; d: string }) => (
 
 export const ArrowRight = () => <Arrow className="arrow" d="M3 9h12M10 4l5 5-5 5" />
 export const ArrowLeft = () => <Arrow className="arrow-back" d="M15 9H3M8 4L3 9l5 5" />
+export const ArrowOut = () => <Arrow className="arrow-out" d="M4 14L14 4M6 4h8v8" />
 
 const themeDrawings: Record<ThemeKey, ReactNode> = {
   // a flame, a basketball, a spade and a plectrum

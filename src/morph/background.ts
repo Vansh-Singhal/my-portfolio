@@ -1,9 +1,12 @@
-// The moving gradient behind everything. It is drawn on the graphics card at a third of the
+// The moving gradient behind everything. It is drawn on the graphics card at a fraction of the
 // screen's resolution (it is all blur anyway) and blends from one section's lights to the next.
 
 import { css, mix, toRgb, type RGB } from '../theme/color'
 import type { Glow, Theme } from '../theme/themes'
+import { TOUCH } from './device'
 import { clamp, ease, lerp } from './geometry'
+
+const SHRINK = TOUCH ? 6 : 3
 
 const VERTEX = `
 attribute vec2 corner;
@@ -132,8 +135,8 @@ export class Background {
       return
     }
 
-    const w = Math.max(2, Math.round(width / 3))
-    const h = Math.max(2, Math.round(height / 3))
+    const w = Math.max(2, Math.round(width / SHRINK))
+    const h = Math.max(2, Math.round(height / SHRINK))
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w
       canvas.height = h

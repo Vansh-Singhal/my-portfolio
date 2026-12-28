@@ -4,7 +4,10 @@ export interface Skill {
   /** Written down the side of the card. */
   label: string
   name: string
+  /** What I can do with it. */
   detail: string
+  /** One short line on where I used it. */
+  usedIn?: string
   /** Line drawing in a 100 by 100 box. "solid" fills a shape; "moves" is the part that moves when picked. */
   art: ReactNode
   /** How the moving part moves. */
@@ -22,8 +25,8 @@ export const skills: Skill[] = [
   {
     label: 'Agents',
     name: 'Agent orchestration',
-    detail:
-      'Running several coding agents side by side and keeping people in control. It’s my daily work on Agent Orchestrator.',
+    detail: 'Running coding agents side by side with Claude Code and Codex, then reviewing what they write.',
+    usedIn: 'Used in Agent Orchestrator.',
     move: 'rotate(72deg)',
     art: (
       <>
@@ -44,7 +47,8 @@ export const skills: Skill[] = [
   {
     label: 'TypeScript',
     name: 'TypeScript',
-    detail: 'My main language: Agent Orchestrator, MunchMap and AI-CallMate.',
+    detail: 'Typed code on both sides of an app: components, APIs and the data that moves between them.',
+    usedIn: 'Used in Agent Orchestrator, MunchMap and AI-CallMate.',
     move: 'rotate(180deg)',
     art: (
       <>
@@ -59,7 +63,8 @@ export const skills: Skill[] = [
   {
     label: 'React',
     name: 'React and Next.js',
-    detail: 'Interfaces for HireBus, SitCoin and AI-CallMate, plus React Native on a phone.',
+    detail: 'Components, hooks, state with Redux, and full apps in Next.js. React Native for phones.',
+    usedIn: 'Used in HireBus, SitCoin and AI-CallMate.',
     move: 'rotate(120deg)',
     art: (
       <>
@@ -73,41 +78,46 @@ export const skills: Skill[] = [
     ),
   },
   {
-    label: 'Python',
-    name: 'Python',
-    detail: 'APIs with FastAPI and Flask.',
-    move: 'translateY(5px)',
+    label: 'Databases',
+    name: 'Databases',
+    detail: 'MySQL and MongoDB most of all, and PostgreSQL too: schemas, queries and making them fast.',
+    usedIn: 'MongoDB in SitCoin and HireBus, MySQL in Mavi ERP.',
+    move: 'translateY(-7px)',
     art: (
       <>
-        <path strokeWidth="13" d="M18 84c22 6 30-6 22-17S14 48 26 33s34 6 45-4" />
-        <path strokeWidth="13" d="M71 29c6-6 16-2 14 6" />
-        <path className="moves" strokeWidth="4" d="M86 45l1 11M87 56l-5 6M87 56l5 6" />
+        <path d="M18 46V78C18 86 32 92 50 92S82 86 82 78V46M18 62C18 70 32 76 50 76S82 70 82 62M18 46C18 54 32 60 50 60S82 54 82 46" />
+        <g className="moves solid">
+          <ellipse cx="50" cy="24" rx="32" ry="13" />
+        </g>
       </>
     ),
   },
   {
-    label: 'GraphQL',
-    name: 'GraphQL',
-    detail: 'The gateway in front of MunchMap’s user, vendor and menu services.',
-    move: 'rotate(60deg)',
+    label: 'Core CS',
+    name: 'Core computer science',
+    detail: 'Data structures and algorithms, OOP, computer networks, DBMS and Git.',
+    // Counted on LeetCode on 28 December 2026. Update by hand.
+    usedIn: '280 problems solved on LeetCode.',
+    move: 'translateY(-5px)',
     art: (
-      <g className="moves">
-        <path d="M50 12L83 31V69L50 88L17 69V31zM50 12L83 69H17z" />
+      <>
+        <path d="M50 18L26 50M50 18L74 50M26 50L12 82M26 50L40 82M74 50L88 82" />
         <g className="solid">
-          <circle cx="50" cy="12" r="8" />
-          <circle cx="83" cy="31" r="8" />
-          <circle cx="83" cy="69" r="8" />
-          <circle cx="50" cy="88" r="8" />
-          <circle cx="17" cy="69" r="8" />
-          <circle cx="17" cy="31" r="8" />
+          <circle cx="26" cy="50" r="9" />
+          <circle cx="74" cy="50" r="9" />
+          <circle cx="12" cy="82" r="8" />
+          <circle cx="40" cy="82" r="8" />
+          <circle cx="88" cy="82" r="8" />
         </g>
-      </g>
+        <circle className="moves solid" cx="50" cy="18" r="11" />
+      </>
     ),
   },
   {
     label: 'Docker',
     name: 'Docker',
-    detail: 'MunchMap runs one container for each service.',
+    detail: 'Giving each service its own container, then running them together with Docker Compose.',
+    usedIn: 'Used in MunchMap.',
     move: 'translateY(-6px)',
     art: (
       <>
@@ -141,6 +151,7 @@ export const skills: Skill[] = [
     label: 'AWS',
     name: 'AWS',
     detail: 'EC2 for servers, S3 for files and IAM for access.',
+    usedIn: 'Used in HireBus and MunchMap.',
     move: 'translateX(5px)',
     art: (
       <path
@@ -152,7 +163,7 @@ export const skills: Skill[] = [
 ]
 
 export const otherSkills =
-  'Also Node.js, Java, Spring Boot, C++, MongoDB, MySQL, Redis, RabbitMQ, Winston, Cloudflare and Azure.'
+  'Also Node.js, Python, GraphQL, Java, Spring Boot, C++, Redis, RabbitMQ, Winston, Cloudflare and Azure.'
 
 export interface Hand {
   button: string
@@ -162,30 +173,36 @@ export interface Hand {
   cards: number[]
 }
 
-/** Cards that were played together on one project. */
+/** Skills that work together. Each button deals its cards out of the hand. */
 export const hands: Hand[] = [
   {
-    button: 'Run agents',
-    name: 'Agent Orchestrator',
-    detail: 'Agents do the coding, TypeScript holds it together and React shows what each one is doing.',
-    cards: [0, 1, 2],
+    button: 'Agentic coding',
+    name: 'Agentic coding',
+    detail: 'I build with Claude Code and Codex: plan the job, split it between agents, then review and test what comes back.',
+    cards: [0, 1],
   },
   {
-    button: 'Order lunch',
-    name: 'MunchMap',
-    detail: 'TypeScript services behind one GraphQL gateway, each in its own Docker container.',
-    cards: [1, 4, 5],
+    button: 'Full stack',
+    name: 'Full stack',
+    detail: 'MERN, Next.js and Spring Boot, from the interface to the API, with Redis caching to keep it fast.',
+    cards: [1, 2, 3],
   },
   {
-    button: 'Start a call',
-    name: 'AI-CallMate',
-    detail: 'Next.js and TypeScript around LiveKit video rooms.',
-    cards: [1, 2],
-  },
-  {
-    button: 'Go live',
-    name: 'Taking an app live',
-    detail: 'Package it with Docker, run it on Kubernetes and host it on AWS, with Cloudflare in front.',
+    button: 'DevOps',
+    name: 'DevOps',
+    detail: 'Package an app with Docker, scale it with Kubernetes and host it on AWS, with files in S3 and Cloudflare in front.',
     cards: [5, 6, 7],
+  },
+  {
+    button: 'Databases',
+    name: 'Database management',
+    detail: 'Strongest in MySQL and MongoDB, and I’ve worked with PostgreSQL. I design the schema first, then tune the queries.',
+    cards: [3],
+  },
+  {
+    button: 'Core CS',
+    name: 'Core computer science',
+    detail: 'DSA and OOP in C++ and Java, how networks and databases work, and Git. 78 of my LeetCode solves are hard ones.',
+    cards: [4],
   },
 ]
