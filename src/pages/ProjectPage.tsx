@@ -3,6 +3,7 @@ import { useEffect, useRef, type CSSProperties, type RefObject } from 'react'
 import { ArrowLeft, ArrowRight } from '../components/icons'
 import { mediaFor, projectAfter, type Chapter, type Project } from '../content/projects'
 import { CLOSED } from '../hooks/useProjectRoute'
+import { useWholeVideo } from '../hooks/useWholeVideo'
 import { useMorph } from '../morph/MorphContext'
 import { clamp } from '../morph/geometry'
 import { faceStyle, groundStyle, useTheme } from '../theme/ThemeContext'
@@ -23,16 +24,17 @@ export function ProjectPage({ project, paused, onPause }: Props) {
   const video = useRef<HTMLVideoElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const { full, poster } = mediaFor(project)
+  const src = useWholeVideo(full)
   const next = projectAfter(project)
   const tone = theme.tiles[project.tile]
 
   useEffect(() => heading.current?.focus({ preventScroll: true }), [])
 
   useEffect(() => {
-    if (reduced) return
+    if (reduced || !src) return
     if (paused) video.current?.pause()
     else video.current?.play().catch(() => {})
-  }, [paused, reduced])
+  }, [paused, reduced, src])
 
   const jumpTo = (at: number) => {
     const element = video.current
@@ -44,7 +46,7 @@ export function ProjectPage({ project, paused, onPause }: Props) {
   const player = (
     <video
       ref={video}
-      src={full}
+      src={src}
       poster={poster}
       aria-label={project.video.alt}
       muted

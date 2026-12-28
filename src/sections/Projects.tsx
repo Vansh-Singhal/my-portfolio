@@ -4,6 +4,7 @@ import { SectionFrame } from '../components/SectionFrame'
 import { SplitHeading } from '../components/SplitHeading'
 import { SECTION } from '../content/profile'
 import { mediaFor, projects, type Project } from '../content/projects'
+import { useWholeVideo } from '../hooks/useWholeVideo'
 import { TOUCH } from '../morph/device'
 import { useMorph } from '../morph/MorphContext'
 import { landedOpacity } from '../morph/progress'
@@ -55,21 +56,22 @@ export function Projects({ covered, paused, onPause }: Props) {
 function Tile({ project, box, order, playing }: { project: Project; box: Box; order: number; playing: boolean }) {
   const { theme } = useTheme()
   const video = useRef<HTMLVideoElement>(null)
-  const [preload, setPreload] = useState<'none' | 'auto'>('none')
+  const [settled, setSettled] = useState(false)
   const { small, poster } = mediaFor(project)
+  const src = useWholeVideo(small, settled)
 
   // fetch the videos one by one, once the page has settled
   useEffect(() => {
-    const timer = setTimeout(() => setPreload('auto'), 900 + order * 450)
+    const timer = setTimeout(() => setSettled(true), 900 + order * 450)
     return () => clearTimeout(timer)
   }, [order])
 
   useEffect(() => {
     const element = video.current
-    if (!element) return
+    if (!element || !src) return
     if (playing) element.play().catch(() => {}) // refused in some battery savers; the poster stays
     else element.pause()
-  }, [playing])
+  }, [playing, src])
 
   return (
     <a
@@ -89,11 +91,11 @@ function Tile({ project, box, order, playing }: { project: Project; box: Box; or
         <video
           ref={video}
           className="w-full"
-          src={small}
+          src={src}
           poster={poster}
           width={project.phone ? 390 : 720}
           height={project.phone ? 844 : 450}
-          preload={preload}
+          preload="auto"
           muted
           loop
           playsInline
