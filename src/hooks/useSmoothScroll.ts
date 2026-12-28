@@ -1,10 +1,15 @@
 import Lenis from 'lenis'
 import { useEffect, useMemo, useRef } from 'react'
+import { SECTION } from '../content/profile'
 import { TOUCH } from '../morph/device'
 import { MORPH, sectionTop, type Progress } from '../morph/progress'
 
 /** When a stop counts as a stop, and how long finishing a morph takes. A finger expects a quicker answer. */
 const SETTLE = TOUCH ? { still: 1.5, wait: 70, least: 0.25, most: 0.4 } : { still: 0.6, wait: 150, least: 0.35, most: 0.75 }
+
+/** How much of the way the page catches up with the wheel each frame. The staircase glides longer. */
+const CATCH_UP = 0.11
+const CATCH_UP_STAIRS = 0.075
 
 const slowDown = (power: number) => (t: number) => 1 - Math.pow(1 - t, power)
 
@@ -15,7 +20,7 @@ export function useSmoothScroll(reduced: boolean) {
 
   useEffect(() => {
     if (reduced) return
-    const instance = new Lenis({ lerp: 0.11 })
+    const instance = new Lenis({ lerp: CATCH_UP })
     lenis.current = instance
     return () => {
       instance.destroy()
@@ -62,6 +67,9 @@ export function useSmoothScroll(reduced: boolean) {
       settle(now: number, { section, morph }: Progress, height: number) {
         const r = rest.current
         const y = window.scrollY
+        if (lenis.current) {
+          lenis.current.options.lerp = section === SECTION.github && morph === 0 ? CATCH_UP_STAIRS : CATCH_UP
+        }
         if (r.since === Infinity) r.since = now
         // on a touch screen only our own scrolling is smooth, so let it finish
         if (TOUCH && lenis.current?.isScrolling === 'smooth') {

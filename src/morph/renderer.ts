@@ -9,6 +9,9 @@ import { centreOf, clamp, ease, lerp, rect, type Point, type Shape } from './geo
 import { sectionTop, type Progress } from './progress'
 import { PIECES, SECTIONS, type Ball, type Scene } from './scene'
 
+/** How eagerly the small ball follows the step being read. Higher is quicker. */
+const CLIMB = 9
+
 /** How glossy the pieces are at rest in each section. The balls have their own shading. */
 const GLOSS = [0, 1, 0, 1, 0.8, 0]
 
@@ -29,7 +32,8 @@ export class MorphRenderer {
   private springs = Array.from({ length: PIECES }, () => ({ x: 0, y: 0, vx: 0, vy: 0 }))
   private strings = [0, 0, 0, 0, 0, 0]
   private strummed = false
-  private hop = { from: 0, to: 0, t: 1 }
+  /** Where the small ball is on the staircase, in steps, how fast it moves, and how high it bounces. */
+  private climb = { at: 0, speed: 0, bounce: 1 }
   private last: Frame | null = null
 
   constructor(canvas: HTMLCanvasElement, backgroundCanvas?: HTMLCanvasElement) {
@@ -103,8 +107,7 @@ export class MorphRenderer {
   /** Something moves by itself: the small ball is hopping, a string rings or a ball panel springs back. */
   get busy() {
     return (
-      this.hop.t < 1 ||
-      this.hop.to !== this.last?.repo ||
+      this.climb.at !== this.last?.repo ||
       this.strings.some((v) => Math.abs(v) > 0.2) ||
       this.springs.some((s) => Math.abs(s.x) + Math.abs(s.y) > 0.1)
     )
@@ -301,30 +304,36 @@ export class MorphRenderer {
 
   /** The small ball hops up the staircase to whichever repo is being read. */
   private drawSmallBall({ section, morph, repo, reduced }: Frame, elapsed: number) {
-    const { scene, hop } = this
+    const { scene, climb } = this
     if (!scene) return
-    if (hop.t >= 1 && hop.to !== repo) {
-      hop.from = hop.to
-      hop.to += Math.sign(repo - hop.to)
-      hop.t = 0
-    }
-    if (hop.t < 1) {
-      const hurry = Math.abs(repo - hop.to) > 1
-      hop.t = reduced ? 1 : Math.min(1, hop.t + elapsed * (hurry ? 7 : 2.6))
+    // a spring without any bounce: it speeds up and slows down gently, however many steps there are to go
+    const behind = climb.at - repo
+    const pull = (climb.speed + CLIMB * behind) * elapsed
+    const fade = Math.exp(-CLIMB * elapsed)
+    climb.at = repo + (behind + pull) * fade
+    climb.speed = (climb.speed - CLIMB * pull) * fade
+    // running past several steps, it skims them instead of bouncing on each
+    climb.bounce += (1 / (1 + (climb.speed / 3) ** 2) - climb.bounce) * (1 - Math.exp(-10 * elapsed))
+    if (reduced || (Math.abs(climb.at - repo) < 0.004 && Math.abs(climb.speed) < 0.05)) {
+      climb.at = repo
+      climb.speed = 0
     }
     let shown = 0
     if (section === SECTION.intro) shown = ease(clamp((morph - 0.86) / 0.14))
     if (section === SECTION.github) shown = 1 - ease(clamp(morph * 5))
     if (!shown) return
     const { landings, ballRadius: r } = scene.stairs
-    const from = landings[hop.from]
-    const to = landings[hop.to]
+    const step = clamp(Math.floor(climb.at), 0, PIECES - 2)
+    const across = climb.at - step
+    const from = landings[step]
+    const to = landings[step + 1]
+    const hop = Math.sin(Math.PI * across) * r * 2.2 * climb.bounce
     // it drops in from above, but not across the text
     const drop = (1 - shown) * scene.viewport.height * (scene.viewport.stacked ? 0.1 : 0.4)
-    const x = lerp(from[0], to[0], hop.t)
-    const y = lerp(from[1], to[1], hop.t) - Math.sin(Math.PI * hop.t) * r * 2.2 - drop
+    const x = lerp(from[0], to[0], across)
+    const y = lerp(from[1], to[1], across) - hop - drop
     this.ctx.globalAlpha = shown
-    this.paintSmallBall(x, y, r, lerp(hop.from, hop.to, hop.t) * 1.6)
+    this.paintSmallBall(x, y, r, climb.at * 1.6)
     this.ctx.globalAlpha = 1
   }
 
