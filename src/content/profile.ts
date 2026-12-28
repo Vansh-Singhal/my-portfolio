@@ -2,7 +2,7 @@ export const profile = {
   name: 'Vansh Singhal',
   // pull requests checked on GitHub on 28 December 2026
   intro:
-    'I’m a full stack developer who sees things through, from the first commit to launch. So far that’s meant building ERP-scale apps on my own and landing 50+ pull requests as part of a much larger team.',
+    'I’m a full stack developer in New Delhi who sees things through, from the first commit to launch. So far that’s meant building ERP-scale apps on my own and landing 50+ pull requests as part of a much larger team.',
   email: 'vansh.singhal@hotmail.com',
   links: [
     { label: 'LinkedIn', href: 'https://linkedin.com/in/vansh-singhal-182939289/' },
@@ -12,7 +12,7 @@ export const profile = {
   about:
     'I care how an app feels as much as how it’s built. Away from the keyboard it’s guitar, basketball and games.',
   timeline: [
-    { what: 'Intern,', link: { label: 'Orchestrator.inc', href: 'https://orchestrator.inc' }, detail: 'From Sep 2026' },
+    { what: 'SDE Intern,', link: { label: 'Orchestrator.inc', href: 'https://orchestrator.inc' }, detail: 'From Sep 2026' },
     { what: 'Full-stack intern, Credesoft', detail: 'From Nov 2025' },
     { what: 'B.Tech, Bennett University', detail: '2023 to 2027' },
   ],

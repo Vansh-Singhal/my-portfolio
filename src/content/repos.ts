@@ -11,7 +11,7 @@ export interface Repo {
 export const githubProfile = 'https://github.com/Vansh-Singhal'
 
 /** The line under the heading. */
-export const approach = 'I’d rather build one thing properly than ten things halfway.'
+export const approach = 'From a card game to AI agents in two years.'
 
 /** Oldest first. The page draws one step for each, and needs exactly eight. */
 export const repos: Repo[] = [
@@ -41,16 +41,16 @@ export const repos: Repo[] = [
   {
     label: 'Immersive UI',
     name: 'Portfolio',
-    activity: 'April 2025, built with Next.js',
+    activity: 'Next.js in 2025, this one in React in 2026',
     lesson:
-      'Brought a website to life with a 3D Earth in Three.js and animation in every section.',
+      'Put a 3D Earth on the web with Three.js, then built this site, where each section morphs into the next.',
   },
   {
-    label: 'Live video',
+    label: 'WebSockets',
     name: 'AI-CallMate',
     activity: 'May 2025, Next.js and TypeScript',
     lesson:
-      'Built live video rooms over WebRTC with LiveKit, with chat and AI replies through OpenAI.',
+      'Built live video rooms over WebSockets and WebRTC with LiveKit, plus AI replies through OpenAI.',
   },
   {
     label: 'Distributed systems',
@@ -72,6 +72,6 @@ export const repos: Repo[] = [
     name: 'Agent Orchestrator',
     activity: '50+ merged pull requests in 4 months',
     lesson:
-      'Shipped side chats, find in chat and comments on files to an AI agent platform with 16k stars.',
+      'Built artifact comments and side chats for an AI agent platform with 16k stars, using Claude Code and Codex.',
   },
 ]

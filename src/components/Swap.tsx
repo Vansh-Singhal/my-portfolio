@@ -22,9 +22,13 @@ export function Swap({ items, active }: Props) {
             animate={
               shown
                 ? { opacity: 1, y: 0, visibility: 'visible' }
-                : { opacity: 0, y: i < active ? -34 : 34, transitionEnd: { visibility: 'hidden' } }
+                : { opacity: 0, y: i < active ? -18 : 18, transitionEnd: { visibility: 'hidden' } }
             }
-            transition={{ y: { duration: 0.55, ease: [0.2, 0.8, 0.2, 1] }, opacity: { duration: 0.3 } }}
+            // the old words are nearly gone before the new ones show
+            transition={{
+              y: { duration: 0.4, ease: [0.2, 0.8, 0.2, 1] },
+              opacity: shown ? { duration: 0.22, delay: 0.04 } : { duration: 0.12 },
+            }}
           >
             <h3 className="text-[clamp(22px,2vw,30px)] leading-[1.1] font-extrabold [font-stretch:112%] short:text-lg">
               {item.title}

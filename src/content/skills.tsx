@@ -97,7 +97,7 @@ export const skills: Skill[] = [
     name: 'Core computer science',
     detail: 'Data structures and algorithms, OOP, computer networks, DBMS and Git.',
     // Counted on LeetCode on 28 December 2026. Update by hand.
-    usedIn: '280 problems solved on LeetCode.',
+    usedIn: '280 problems solved on LeetCode, 75+ of them hard.',
     move: 'translateY(-5px)',
     art: (
       <>
@@ -169,7 +169,7 @@ export interface Hand {
   button: string
   name: string
   detail: string
-  /** Positions in the skills list. */
+  /** Positions in the skills list. Deal at least two. */
   cards: number[]
 }
 
@@ -194,15 +194,9 @@ export const hands: Hand[] = [
     cards: [5, 6, 7],
   },
   {
-    button: 'Databases',
-    name: 'Database management',
-    detail: 'Strongest in MySQL and MongoDB, and I’ve worked with PostgreSQL. I design the schema first, then tune the queries.',
-    cards: [3],
-  },
-  {
-    button: 'Core CS',
-    name: 'Core computer science',
-    detail: 'DSA and OOP in C++ and Java, how networks and databases work, and Git. 78 of my LeetCode solves are hard ones.',
-    cards: [4],
+    button: 'CS and databases',
+    name: 'Core CS and databases',
+    detail: 'DSA and OOP in C++ and Java, with 75+ hard LeetCode problems solved. In MySQL and MongoDB, I design the schema first, then tune the queries.',
+    cards: [3, 4],
   },
 ]

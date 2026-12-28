@@ -71,7 +71,7 @@ export function Skills() {
     >
       <SplitHeading className={HEADING}>My hand of skills</SplitHeading>
       <Swap items={descriptions} active={played === NONE ? picked : skills.length + played} />
-      <div className="flex max-w-[440px] flex-wrap gap-2 compact:max-w-none max-[420px]:grid max-[420px]:grid-cols-2 max-[420px]:[&>:last-child]:col-span-2" role="group" aria-label="Play a hand">
+      <div className="flex max-w-[440px] flex-wrap gap-2 compact:max-w-none max-[420px]:grid max-[420px]:grid-cols-2" role="group" aria-label="Play a hand">
         {hands.map((hand, i) => (
           <button
             key={hand.button}
