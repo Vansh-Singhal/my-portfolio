@@ -28,7 +28,7 @@ export function GitHub() {
       textClass={`${BESIDE} w-[36vw] short:w-[39vw]`}
       drawing={<Staircase />}
     >
-      <SplitHeading className={`${HEADING} tiny:text-[24px]!`}>What each project taught me</SplitHeading>
+      <SplitHeading className={`${HEADING} tiny:text-[24px]!`}>What each experience taught me</SplitHeading>
       <p>{approach}</p>
       <Swap items={lessons} active={repo} />
       <a className="fill-link tiny:hidden" href={githubProfile}>

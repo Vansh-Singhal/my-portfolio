@@ -16,7 +16,7 @@ export function Contact() {
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5">
         <CopyEmail />
         {profile.links.map((link) => (
-          <a key={link.label} className="fill-link" href={link.href}>
+          <a key={link.label} className="fill-link" href={link.href} target="_blank" rel="noreferrer">
             {link.label}
           </a>
         ))}

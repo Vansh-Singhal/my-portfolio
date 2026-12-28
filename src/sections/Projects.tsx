@@ -43,7 +43,7 @@ export function Projects({ covered, paused, onPause }: Props) {
       }
     >
       <SplitHeading className="text-[clamp(30px,3.4vw,54px)] leading-none short:text-[26px]">Projects</SplitHeading>
-      <p className="flex-1 text-base compact:invisible stack:hidden">Six builds, each shown the way someone would use it.</p>
+      <p className="flex-1 text-base compact:invisible stack:hidden">Open one to walk through it, step by step.</p>
       {!reduced && (
         <button type="button" className="btn btn-small" onClick={() => onPause(!paused)}>
           {paused ? 'Play' : 'Pause'}
