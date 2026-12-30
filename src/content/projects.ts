@@ -60,7 +60,7 @@ export const projects: Project[] = [
     status: 'Live',
     tagline: 'Find a job, apply and track it',
     summary:
-      'A live job site, rebuilt from HireBus: students search, apply and follow each application, and recruiters review every applicant on one page.',
+      'A live job site I built end to end: students search, apply and follow each application, and recruiters review every applicant on one page.',
     stack: 'React, Redux Toolkit, Three.js, Node.js, MongoDB, Cloudinary',
     features: [
       'Students see when a recruiter first opened their application, and what was decided',

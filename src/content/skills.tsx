@@ -64,7 +64,7 @@ export const skills: Skill[] = [
     label: 'React',
     name: 'React and Next.js',
     detail: 'Components, hooks, state with Redux, and full apps in Next.js. React Native for phones.',
-    usedIn: 'Used in HireBus, SitCoin and AI-CallMate.',
+    usedIn: 'Used in NextStop, SitCoin and AI-CallMate.',
     move: 'rotate(120deg)',
     art: (
       <>
@@ -81,7 +81,7 @@ export const skills: Skill[] = [
     label: 'Databases',
     name: 'Databases',
     detail: 'MySQL and MongoDB most of all, and PostgreSQL too: schemas, queries and making them fast.',
-    usedIn: 'MongoDB in SitCoin and HireBus, MySQL in Mavi ERP.',
+    usedIn: 'MongoDB in SitCoin and NextStop, MySQL in Mavi ERP.',
     move: 'translateY(-7px)',
     art: (
       <>
@@ -151,7 +151,7 @@ export const skills: Skill[] = [
     label: 'AWS',
     name: 'AWS',
     detail: 'EC2 for servers, S3 for files and IAM for access.',
-    usedIn: 'Used in HireBus and MunchMap.',
+    usedIn: 'Used in NextStop and MunchMap.',
     move: 'translateX(5px)',
     art: (
       <path
