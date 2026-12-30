@@ -33,7 +33,7 @@ export const repos: Repo[] = [
   {
     label: 'Access control',
     year: '2025',
-    name: 'HireBus',
+    name: 'NextStop',
     activity: 'Live, tested with 50+ job posts and 30+ users',
     lesson:
       'Launched a hiring platform with JWT sign-in, role-based access and a full recruiter dashboard.',
